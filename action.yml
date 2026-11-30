@@ -1,4 +1,4 @@
-name: ctxlint
+name: ctxlint - Agent Context Linter
 description: Catch stale paths, missing scripts and broken imports in CLAUDE.md, AGENTS.md, Cursor rules and Copilot instructions
 author: Falco-Studios
 branding:

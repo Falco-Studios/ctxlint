@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- GitHub Action renamed to "ctxlint - Agent Context Linter" for the Marketplace (usage unchanged: `uses: Falco-Studios/ctxlint@v1`).
+- CI: test script works on Node 20; actions updated to v5.
+
 ## 0.1.0
 
 Published on npm as `@falco-studios/ctxlint` (the command is still `ctxlint`).
