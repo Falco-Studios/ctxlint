@@ -1,0 +1,60 @@
+{
+  "name": "ctxlint",
+  "version": "0.1.0",
+  "description": "Lint CLAUDE.md, AGENTS.md, Cursor rules and Copilot instructions against your repo: catch stale paths, missing scripts, broken imports and bloated context.",
+  "author": "Falco-Studios",
+  "homepage": "https://github.com/Falco-Studios/ctxlint#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Falco-Studios/ctxlint.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Falco-Studios/ctxlint/issues"
+  },
+  "type": "module",
+  "bin": {
+    "ctxlint": "dist/src/cli.js"
+  },
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist/src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test \"dist/test/**/*.test.js\"",
+    "selfcheck": "node dist/src/cli.js .",
+    "prepublishOnly": "npm test"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "claude-md",
+    "agents-md",
+    "cursor",
+    "cursorrules",
+    "copilot",
+    "llm",
+    "ai",
+    "lint",
+    "linter",
+    "context",
+    "documentation"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.9.0"
+  }
+}

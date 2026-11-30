@@ -1,0 +1,25 @@
+name: ctxlint
+description: Catch stale paths, missing scripts and broken imports in CLAUDE.md, AGENTS.md, Cursor rules and Copilot instructions
+author: Falco-Studios
+branding:
+  icon: check-circle
+  color: orange
+inputs:
+  path:
+    description: Directory to lint
+    default: '.'
+  version:
+    description: ctxlint version from npm
+    default: 'latest'
+  args:
+    description: Extra CLI arguments, e.g. "--max-warnings 0"
+    default: ''
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        CTXLINT_PATH: ${{ inputs.path }}
+        CTXLINT_VERSION: ${{ inputs.version }}
+        CTXLINT_ARGS: ${{ inputs.args }}
+      run: npx --yes "ctxlint@${CTXLINT_VERSION}" "${CTXLINT_PATH}" --format github ${CTXLINT_ARGS}
