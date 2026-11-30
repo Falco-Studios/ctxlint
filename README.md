@@ -1,13 +1,13 @@
 # ctxlint
 
-[![npm](https://img.shields.io/npm/v/ctxlint)](https://www.npmjs.com/package/ctxlint) [![CI](https://github.com/Falco-Studios/ctxlint/actions/workflows/ci.yml/badge.svg)](https://github.com/Falco-Studios/ctxlint/actions/workflows/ci.yml) [![license](https://img.shields.io/npm/l/ctxlint)](LICENSE) ![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
+[![npm](https://img.shields.io/npm/v/@falco-studios/ctxlint)](https://www.npmjs.com/package/@falco-studios/ctxlint) [![CI](https://github.com/Falco-Studios/ctxlint/actions/workflows/ci.yml/badge.svg)](https://github.com/Falco-Studios/ctxlint/actions/workflows/ci.yml) [![license](https://img.shields.io/npm/l/@falco-studios/ctxlint)](LICENSE) ![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 
 **Your `CLAUDE.md` says `npm run lint`. That script was deleted three months ago. Your agent doesn't know that.**
 
 `ctxlint` checks agent context files (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, Cursor rules, Copilot instructions) against the repository they describe. It catches paths that moved, scripts that were renamed, imports that broke, and rules that can never apply, before your coding agent wastes a turn on them.
 
 ```console
-$ npx ctxlint
+$ npx @falco-studios/ctxlint
 
 CLAUDE.md
   14:12  error  Path "src/lib/auth.ts" does not exist (found "src/server/auth.ts")  missing-path
@@ -37,10 +37,17 @@ Each of these costs agent turns, tokens and wrong edits. `ctxlint` makes them a 
 ## Usage
 
 ```bash
-npx ctxlint            # lint the current repo
-npx ctxlint path/to/repo
-npx ctxlint --list     # show which files would be checked
-npx ctxlint --rules    # show all rules
+npx @falco-studios/ctxlint              # lint the current repo
+npx @falco-studios/ctxlint path/to/repo
+npx @falco-studios/ctxlint --list       # show which files would be checked
+npx @falco-studios/ctxlint --rules      # show all rules
+```
+
+Or install it once and use the short `ctxlint` command:
+
+```bash
+npm install -g @falco-studios/ctxlint
+ctxlint
 ```
 
 | Option | |
@@ -145,7 +152,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - run: npx ctxlint
+      - run: npx @falco-studios/ctxlint
 ```
 
 Inside GitHub Actions the output switches to annotations automatically, so problems show up inline on the pull request diff.
@@ -163,7 +170,7 @@ Inside GitHub Actions the output switches to annotations automatically, so probl
 ## API
 
 ```js
-import { lint, formatPretty } from 'ctxlint';
+import { lint, formatPretty } from '@falco-studios/ctxlint';
 
 const result = lint('.');
 console.log(result.diagnostics); // [{ file, line, column, rule, severity, message }]

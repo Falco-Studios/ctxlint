@@ -22,4 +22,4 @@ runs:
         CTXLINT_PATH: ${{ inputs.path }}
         CTXLINT_VERSION: ${{ inputs.version }}
         CTXLINT_ARGS: ${{ inputs.args }}
-      run: npx --yes "ctxlint@${CTXLINT_VERSION}" "${CTXLINT_PATH}" --format github ${CTXLINT_ARGS}
+      run: npx --yes "@falco-studios/ctxlint@${CTXLINT_VERSION}" "${CTXLINT_PATH}" --format github ${CTXLINT_ARGS}

@@ -1,5 +1,5 @@
 {
-  "name": "ctxlint",
+  "name": "@falco-studios/ctxlint",
   "version": "0.1.0",
   "description": "Lint CLAUDE.md, AGENTS.md, Cursor rules and Copilot instructions against your repo: catch stale paths, missing scripts, broken imports and bloated context.",
   "author": "Falco-Studios",
