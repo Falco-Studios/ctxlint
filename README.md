@@ -6,19 +6,7 @@
 
 `ctxlint` checks agent context files (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, Cursor rules, Copilot instructions) against the repository they describe. It catches paths that moved, scripts that were renamed, imports that broke, and rules that can never apply, before your coding agent wastes a turn on them.
 
-```console
-$ npx @falco-studios/ctxlint
-
-CLAUDE.md
-  14:12  error  Path "src/lib/auth.ts" does not exist (found "src/server/auth.ts")  missing-path
-  22:5   error  Script "lint" is not defined in package.json (did you mean "lint:fix"?)  missing-script
-  31:1   error  Import "@docs/architecture.md" points to a missing file  broken-import
-
-.cursor/rules/react.mdc
-  3:1    warn   Glob "app/**/*.jsx" matches no files; this rule will never be applied  unmatched-glob
-
-✖ 4 problems (3 errors, 1 warning) in 3 context files
-```
+<p align="center"><img src="docs/demo.svg" alt="ctxlint run: a stale path, a missing npm script, a broken @import and a Cursor glob that matches no files" width="830"></p>
 
 Zero dependencies, runs offline, no API keys, no LLM calls. It reads files and checks them against your repo, the way a type checker checks imports.
 
